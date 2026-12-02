@@ -4,9 +4,9 @@
  */
 
 export const WEDDING = {
-  // Names in the order printed on the card ("IRESHA JAYASOORIYA and MADUSHAN SANJIWA")
+  // Names in the order printed on the card ("IRESHA JAYASURIYA and MADUSHAN SANJIWA")
   brideName: "Iresha",
-  brideSurname: "Jayasooriya",
+  brideSurname: "Jayasuriya",
   groomName: "Madushan",
   groomSurname: "Sanjiwa",
   monogram: "I&M",
@@ -16,8 +16,8 @@ export const WEDDING = {
     groom: "Son of Mr. Pathmasiri & Mrs. Sumithra",
   },
 
-  // Thursday, 31 December 2026 – 12:00 PM to 4:00 PM (Sri Lanka time)
-  ceremonyDateTimeISO: "2026-12-31T12:00:00+05:30",
+  // Thursday, 31 December 2026 – 10:00 AM to 3:00 PM (Sri Lanka time)
+  ceremonyDateTimeISO: "2026-12-31T10:00:00+05:30",
   dayName: "Thursday",
   dayNumber: "31",
   monthNumber: "12",
@@ -26,7 +26,7 @@ export const WEDDING = {
 
   ceremony: {
     title: "Wedding Celebration",
-    time: "12:00 PM - 4:00 PM",
+    time: "10:00 AM - 3:00 PM",
     venue: "418/1 Bodhiya Road",
     city: "Thalahena, Malabe",
     mapQuery: "418/1 Bodhiya Road, Thalahena, Malabe, Sri Lanka",
@@ -41,7 +41,7 @@ export const COUPLE = `${WEDDING.brideName} & ${WEDDING.groomName}`;
 
 // Google Apps Script Web App URL (deployment of /code.ts)
 export const GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbwHUygVQWgcCVnGw4e--RVHt6-3vCwIrMiCLkKr4wNQMFUI18V6ZM7sV_Hs743qBy5M1A/exec";
+  "https://script.google.com/macros/s/AKfycbzxP9i_jrqi7WZwk0rUr8JPyu0CP64qKEyLkE0nU7u2WnYCVMBACbnG85OrJ7aIuK9p/exec";
 
 export const mapsLink = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;

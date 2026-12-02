@@ -58,13 +58,15 @@ export default function Admin() {
   const livePreview = buildDisplayName(prefix, name);
 
   return (
-    <div className="min-h-screen bg-[#fdfaf5] font-montserrat flex items-center justify-center p-4 py-10 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.03] paper-grain pointer-events-none" />
+    // html/body don't scroll (see index.css), so this page is its own scroll container.
+    // my-auto centres the card when it fits and lets it scroll when it doesn't.
+    <div className="h-[100dvh] overflow-y-auto overflow-x-hidden smooth-mobile-scroll bg-[#fdfaf5] font-montserrat flex flex-col items-center p-4 py-10 relative">
+      <div className="fixed inset-0 opacity-[0.03] paper-grain pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-lg bg-white rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.06)] border border-theme-100 p-6 sm:p-8 relative z-10"
+        className="my-auto shrink-0 w-full max-w-lg bg-white rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.06)] border border-theme-100 p-6 sm:p-8 relative z-10"
       >
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-theme-50 text-theme-600 mb-4 border border-theme-100">

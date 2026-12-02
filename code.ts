@@ -1,7 +1,7 @@
 /**
  * Iresha & Madushan Wedding – RSVP & Wishes → Google Sheets
  * ------------------------------------------------------
- * Spreadsheet: https://docs.google.com/spreadsheets/d/1zdcFdYWZGrT6o9cyIu2dyK8kgDCSSCiH6Vo4QQRMbN8/edit
+ * Spreadsheet: https://docs.google.com/spreadsheets/d/1Y4xZMAmKBlvncBDkNzlndAFG3bb7ufa0crKyXQUHdFk/edit
  *
  * Written without type annotations so it can be pasted directly into the
  * Apps Script editor (Code.gs) or pushed with clasp as a .ts file.
@@ -18,7 +18,7 @@
  *     (After later edits: Deploy → Manage deployments → Edit → New version.)
  */
 
-var SPREADSHEET_ID = "1zdcFdYWZGrT6o9cyIu2dyK8kgDCSSCiH6Vo4QQRMbN8";
+var SPREADSHEET_ID = "1Y4xZMAmKBlvncBDkNzlndAFG3bb7ufa0crKyXQUHdFk";
 var TIMEZONE = "Asia/Colombo";
 
 var SHEETS = {
@@ -83,7 +83,7 @@ function doPost(e) {
 
     sheet.appendRow(row);
 
-    // Highlight declines so they stand out (regrets-only RSVP)
+    // Highlight declines so they stand out
     if (type === "RSVP" && row[2] !== "Attending") {
       sheet.getRange(sheet.getLastRow(), 3).setFontColor("#b3261e").setFontWeight("bold");
     }
@@ -98,7 +98,7 @@ function doPost(e) {
 
 /** Open the Web app URL in a browser to check it is live. */
 function doGet() {
-  return jsonResponse({ status: "ok", message: "Ann & Nishika wedding API is running" });
+  return jsonResponse({ status: "ok", message: "Iresha & Madushan wedding API is running" });
 }
 
 /* ------------------------------------------------------------------ */
