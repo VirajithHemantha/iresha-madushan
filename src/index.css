@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cinzel: "Cinzel", serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-playball: "Playball", cursive;
+
+  /* Cream, sand & pampas – sampled from the images in /public/a */
+  --color-paper: #ede5da;
+
+  --color-theme-50: #fbf8f3;
+  --color-theme-100: #f4ede3;
+  --color-theme-200: #e9dccb;
+  --color-theme-300: #d9c4a8;
+  --color-theme-400: #c4a582;
+  --color-theme-500: #ad8b64;
+  --color-theme-600: #94724f;
+  --color-theme-700: #7a5d40;
+  --color-theme-800: #5e4733;
+  --color-theme-900: #463527;
+}
+
+:root {
+  background-color: var(--color-paper);
+  color: #2d2d2d;
+  font-family: var(--font-montserrat);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+/* Gold frame card (frame.jpeg is 720 x 939). Grows taller if the text needs it. */
+.framed-card {
+  aspect-ratio: 720 / 939;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  container-type: inline-size;
+}
+
+/* Tall gold frame card built from the frame.jpeg slices (see FramedCard) */
+.frame-card {
+  container-type: inline-size;
+  aspect-ratio: 720 / 939; /* natural size; grows taller when the text needs it */
+}
+
+.frame-middle {
+  background-image: url("/a/frame-middle.png");
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+}
+
+/* Side pampas on wide screens fade into the paper colour */
+.pampas-fade-right {
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+  /* the right-hand copy is mirrored with -scale-x-100, so its fade also points to the centre */
+}
+
+.smooth-mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-theme-400);
+  border-radius: 10px;
+}
