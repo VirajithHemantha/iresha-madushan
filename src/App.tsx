@@ -16,6 +16,8 @@ const IMG = {
   frame: "/a/frame.jpeg", // gold frame card (whole, for the small card inside the envelope)
   frameTop: "/a/frame-top.webp", // slices of frame.jpeg for the tall cards
   frameBottom: "/a/frame-bottom.webp",
+  couple: "/a/couple.webp", // transparent cut-out (original: /a/couple-cutout.png)
+  monogram: "/a/monogram.webp", // "M i" monogram, transparent background (full size: /a/monogram.png)
 };
 
 const PAPER = "#ede5da"; // sampled from the pampas background
@@ -493,6 +495,12 @@ export default function WeddingInvitation() {
                   You are invited
                 </span>
               )}
+              <img
+                src={IMG.monogram}
+                alt={`${COUPLE} monogram`}
+                className="mx-auto h-24 md:h-32 w-auto mb-3"
+                draggable={false}
+              />
               <h1 className="font-cinzel text-3xl md:text-5xl text-stone-800 tracking-[0.12em]">{COUPLE}</h1>
               <p className="text-stone-500 text-xs md:text-sm tracking-[0.3em] mt-2 uppercase">
                 {WEDDING.dayName}, {WEDDING.dayNumber} {WEDDING.monthName} {WEDDING.year}
@@ -534,6 +542,18 @@ export default function WeddingInvitation() {
                   <p className={sectionKicker}>to celebrate our special day with us</p>
                   {guestName && <p className="sr-only">We cordially invite {guestName} to celebrate our special day with us.</p>}
                 </motion.div>
+
+                <motion.img
+                  src={IMG.couple}
+                  alt={`${COUPLE}`}
+                  loading="lazy"
+                  draggable={false}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1 }}
+                  className="couple-fade w-[min(78vw,360px)] md:w-[400px] mt-10 md:mt-14 -mb-6 md:-mb-10 drop-shadow-[0_20px_30px_rgba(94,71,51,0.18)]"
+                />
 
                 <div className="w-full flex flex-col md:flex-row items-center justify-center md:items-stretch gap-6 md:gap-10 mt-14 md:mt-20 px-2">
                   {[
@@ -788,6 +808,7 @@ export default function WeddingInvitation() {
                 </div>
 
                 <div className="mt-24 flex flex-col items-center gap-4">
+                  <img src={IMG.monogram} alt="" aria-hidden="true" className="h-44 md:h-56 w-auto" draggable={false} />
                   <p className={sectionKicker}>With Love</p>
                   <h3 className="font-cinzel text-4xl md:text-6xl text-theme-900 tracking-[0.12em]">{COUPLE}</h3>
                 </div>
@@ -795,6 +816,7 @@ export default function WeddingInvitation() {
             </section>
 
             <footer className="py-10 bg-theme-900 text-center space-y-2 px-4">
+              <img src={IMG.monogram} alt="" aria-hidden="true" className="mx-auto h-16 w-auto mb-3 opacity-90" draggable={false} />
               <p className="text-[9px] md:text-[10px] uppercase tracking-[0.4em] text-theme-100 font-bold">
                 © {WEDDING.year} {COUPLE}
               </p>

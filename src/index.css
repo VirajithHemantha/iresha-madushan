@@ -62,6 +62,12 @@ body {
   /* the right-hand copy is mirrored with -scale-x-100, so its fade also points to the centre */
 }
 
+/* Couple cut-out is cropped at the hem: fade the bottom edge into the page */
+.couple-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
 .smooth-mobile-scroll {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
